@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      Semantic HTML5 &amp; Accessibility | Week 1 Day 1 — Cynaris Internship
+    </title>
+    <meta
+      name="description"
+      content="Week 1 Day 1 Full Stack deliverable by Arun Kumar demonstrating semantic HTML5 landmarks (header, nav, main, article, section, aside, footer), ARIA labels and roles, and SEO meta tags."
+    >
+    <meta
+      name="keywords"
+      content="HTML5, Semantic HTML, ARIA, Web Accessibility, SEO, Full Stack Development, Cynaris Solutions"
+    >
+    <meta name="author" content="Arun Kumar">
+    <meta name="robots" content="index, follow">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <p class="brand-eyebrow">Cynaris Solutions &middot; Full Stack Track</p>
+          <p class="brand-title">Week 1 &middot; Day 1 Deliverable</p>
+        </div>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li>
+              <a href="#overview" aria-current="page">Overview</a>
+            </li>
+            <li>
+              <a href="#landmarks">HTML5 Landmarks</a>
+            </li>
+            <li>
+              <a href="#accessibility">ARIA &amp; Roles</a>
+            </li>
+            <li>
+              <a href="#seo">SEO Meta Tags</a>
+            </li>
+          </ul>
+        </nav>
+
+        <form
+          class="search-form"
+          role="search"
+          aria-label="Search page topics"
+          action="#landmarks"
+          method="get"
+        >
+          <label class="visually-hidden" for="topic-search">
+            Search topics
+          </label>
+          <input
+            id="topic-search"
+            name="q"
+            type="search"
+            placeholder="Search topics..."
+            aria-describedby="search-hint"
+          >
+          <span id="search-hint" class="visually-hidden">
+            Enter a keyword such as header, ARIA, or SEO.
+          </span>
+          <button type="submit" aria-label="Submit topic search">Go</button>
+        </form>
+      </div>
+    </header>
+
+    <div class="container page-layout">
+      <main id="main-content" tabindex="-1">
+        <section id="overview" class="hero-section" aria-labelledby="page-title">
+          <div
+            class="status-pill"
+            role="status"
+            aria-live="polite"
+            aria-label="Task status"
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            Week 1 &middot; Day 1 &middot; W3C Validated HTML5
+          </div>
+          <h1 id="page-title">
+            Semantic HTML5 Architecture, ARIA Accessibility &amp; SEO
+          </h1>
+          <p class="lead">
+            Built with clean, meaningful HTML5 document landmarks so browsers,
+            screen readers, and search engines understand page structure without
+            relying on generic containers.
+          </p>
+        </section>
+
+        <article class="content-article" aria-labelledby="article-heading">
+          <header class="article-header">
+            <h2 id="article-heading">Core Implementation Breakdown</h2>
+            <p class="article-meta">
+              Author: <span>Arun Kumar</span> &middot;
+              <time datetime="2026-12-14">December 14, 2026</time>
+            </p>
+          </header>
+
+          <section
+            id="landmarks"
+            class="article-section"
+            aria-labelledby="landmarks-heading"
+          >
+            <h3 id="landmarks-heading">1. Semantic HTML5 Elements</h3>
+            <p>
+              Each major region uses native HTML5 landmark elements rather than
+              non-semantic <code>&lt;div&gt;</code> wrappers:
+            </p>
+            <div
+              class="card-grid"
+              role="region"
+              aria-labelledby="landmarks-heading"
+            >
+              <div class="info-card">
+                <h4><code>&lt;header&gt;</code> &amp; <code>&lt;nav&gt;</code></h4>
+                <p>
+                  Holds the page identity, primary navigation links, and site
+                  search form at the top of the document.
+                </p>
+              </div>
+              <div class="info-card">
+                <h4><code>&lt;main&gt;</code> &amp; <code>&lt;article&gt;</code></h4>
+                <p>
+                  Isolates the primary self-contained content so assistive tech
+                  and skip links jump straight to what matters.
+                </p>
+              </div>
+              <div class="info-card">
+                <h4><code>&lt;section&gt;</code> &amp; <code>&lt;aside&gt;</code></h4>
+                <p>
+                  Groups thematic content blocks and separates tangential
+                  reference details into a complementary sidebar.
+                </p>
+              </div>
+              <div class="info-card">
+                <h4><code>&lt;footer&gt;</code></h4>
+                <p>
+                  Provides document metadata, author attribution, and secondary
+                  navigation links at the bottom.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="accessibility"
+            class="article-section"
+            aria-labelledby="accessibility-heading"
+          >
+            <h3 id="accessibility-heading">2. ARIA Labels &amp; Roles</h3>
+            <p>
+              Accessible Rich Internet Applications (ARIA) attributes enrich
+              native semantics where screen readers benefit from explicit names
+              or live feedback:
+            </p>
+            <ul class="feature-list">
+              <li>
+                <strong>Named Landmarks:</strong> <code>aria-label</code> on
+                <code>&lt;nav&gt;</code>, <code>&lt;aside&gt;</code>, and
+                footer navigation distinguishes multiple landmarks cleanly.
+              </li>
+              <li>
+                <strong>Explicit Roles:</strong> <code>role="search"</code> on
+                the header search form, <code>role="status"</code> with
+                <code>aria-live="polite"</code> for live status updates,
+                <code>role="region"</code> on grouped landmark cards, and
+                <code>role="note"</code> on the sidebar callout.
+              </li>
+              <li>
+                <strong>Keyboard &amp; Focus Support:</strong> A visible skip
+                link targets <code>#main-content</code>, and form controls pair
+                explicit <code>&lt;label&gt;</code> elements with
+                <code>aria-describedby</code> hints.
+              </li>
+            </ul>
+          </section>
+
+          <section
+            id="seo"
+            class="article-section"
+            aria-labelledby="seo-heading"
+          >
+            <h3 id="seo-heading">3. SEO &amp; Responsive Metadata</h3>
+            <p>
+              The document <code>&lt;head&gt;</code> includes essential metadata
+              for search indexing, mobile responsiveness, and clear snippet
+              generation:
+            </p>
+            <dl class="meta-table">
+              <div class="meta-row">
+                <dt><code>&lt;title&gt;</code></dt>
+                <dd>Descriptive, keyword-focused document title.</dd>
+              </div>
+              <div class="meta-row">
+                <dt><code>meta[name="description"]</code></dt>
+                <dd>Concise summary tailored for search result previews.</dd>
+              </div>
+              <div class="meta-row">
+                <dt><code>meta[name="viewport"]</code></dt>
+                <dd>
+                  <code>width=device-width, initial-scale=1.0</code> for
+                  responsive mobile scaling.
+                </dd>
+              </div>
+              <div class="meta-row">
+                <dt><code>meta[name="robots"]</code></dt>
+                <dd><code>index, follow</code> directive for crawlers.</dd>
+              </div>
+            </dl>
+          </section>
+        </article>
+      </main>
+
+      <aside
+        class="sidebar"
+        aria-label="Deliverable checklist and internship info"
+      >
+        <section class="aside-card" aria-labelledby="checklist-heading">
+          <h2 id="checklist-heading">Day 1 Checklist</h2>
+          <ul class="checklist">
+            <li>Semantic HTML5 landmarks implemented</li>
+            <li>ARIA labels &amp; roles applied to key elements</li>
+            <li>SEO title, description &amp; viewport meta tags</li>
+            <li>W3C Nu HTML Validator checked (0 errors)</li>
+          </ul>
+        </section>
+
+        <section
+          class="aside-card callout"
+          role="note"
+          aria-labelledby="workflow-heading"
+        >
+          <h2 id="workflow-heading">Git Workflow</h2>
+          <p>
+            Developed on branch <code>feature/week-1-day-1</code> and submitted
+            via Pull Request into <code>main</code>.
+          </p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          &copy; 2026 Arun Kumar &middot; Cynaris Solutions Full Stack
+          Internship
+        </p>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-links">
+            <li><a href="#overview">Back to top</a></li>
+            <li>
+              <a href="mailto:arunkmr17203@gmail.com">Contact Intern</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
