@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      CSS Flexbox &amp; Grid Layout | Week 1 Day 2 — Cynaris Internship
+    </title>
+    <meta
+      name="description"
+      content="Week 1 Day 2 Full Stack deliverable by Arun Kumar demonstrating responsive CSS Flexbox navigation, a 3-column CSS Grid card layout, smooth hover transitions, and combined Flexbox + Grid page architecture."
+    >
+    <meta
+      name="keywords"
+      content="CSS Flexbox, CSS Grid, Responsive Design, CSS Transitions, Hover Effects, Full Stack Development, Cynaris Solutions"
+    >
+    <meta name="author" content="Arun Kumar">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="#overview" aria-label="Cynaris Internship Day 2 Home">
+          <span class="brand-mark" aria-hidden="true">CSS</span>
+          <span class="brand-text">
+            <span class="brand-eyebrow">Cynaris Solutions &middot; Week 1</span>
+            <span class="brand-title">Day 2 &middot; Flexbox &amp; Grid</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="hamburger-bar" aria-hidden="true"></span>
+          <span class="hamburger-bar" aria-hidden="true"></span>
+          <span class="hamburger-bar" aria-hidden="true"></span>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link is-active" href="#overview" aria-current="page">Overview</a></li>
+            <li><a class="nav-link" href="#card-grid">3-Column Grid</a></li>
+            <li><a class="nav-link" href="#layout-architecture">Combined Layout</a></li>
+            <li><a class="nav-link" href="#transitions">Transitions</a></li>
+          </ul>
+          <div class="nav-actions">
+            <a class="btn btn-ghost" href="#deliverables">Checklist</a>
+            <a class="btn btn-primary" href="#card-grid">Explore Cards</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <div class="page-shell">
+      <main id="main-content" tabindex="-1">
+        <section id="overview" class="hero-band" aria-labelledby="hero-title">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <div class="status-badge" role="status">
+                <span class="status-dot" aria-hidden="true"></span>
+                Week 1 &middot; Day 2 &middot; Responsive CSS Layout
+              </div>
+              <h1 id="hero-title">
+                Mastering CSS Flexbox &amp; Grid for Responsive UI Systems
+              </h1>
+              <p class="hero-lead">
+                Combining one-dimensional Flexbox alignment with two-dimensional
+                CSS Grid structure, smooth interactive transitions, and fluid
+                responsive breakpoints in a single cohesive layout.
+              </p>
+              <div class="hero-cta-group">
+                <a class="btn btn-primary" href="#card-grid">
+                  View 3-Column Grid
+                  <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <a class="btn btn-secondary" href="#layout-architecture">
+                  Inspect Architecture
+                </a>
+              </div>
+            </div>
+
+            <aside class="hero-preview" aria-label="Layout system summary">
+              <div class="preview-header">
+                <span class="preview-label">Layout Blueprint</span>
+                <span class="preview-tag">Flex + Grid</span>
+              </div>
+              <div class="mini-wireframe" aria-hidden="true">
+                <div class="wf-nav">
+                  <span class="wf-logo"></span>
+                  <span class="wf-links">
+                    <span></span><span></span><span></span>
+                  </span>
+                </div>
+                <div class="wf-body">
+                  <div class="wf-cards">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="wf-aside"></div>
+                </div>
+              </div>
+              <dl class="hero-metrics">
+                <div class="metric-box">
+                  <dt>Navbar</dt>
+                  <dd>Flexbox</dd>
+                </div>
+                <div class="metric-box">
+                  <dt>Card Matrix</dt>
+                  <dd>3-Col Grid</dd>
+                </div>
+                <div class="metric-box">
+                  <dt>Motion</dt>
+                  <dd>CSS Transitions</dd>
+                </div>
+                <div class="metric-box">
+                  <dt>Breakpoints</dt>
+                  <dd>3 / 2 / 1 Col</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </section>
+
+        <section id="card-grid" class="section-block" aria-labelledby="grid-heading">
+          <div class="container">
+            <header class="section-header">
+              <div class="section-heading-group">
+                <p class="section-kicker">Task 02 &amp; Task 03</p>
+                <h2 id="grid-heading">3-Column Responsive Card Grid</h2>
+              </div>
+              <p class="section-subtitle">
+                Built with <code>grid-template-columns: repeat(3, minmax(0, 1fr))</code>
+                on desktop, adapting to 2 columns on tablets and 1 column on mobile.
+                Each card uses Flexbox internally to pin actions cleanly to the bottom.
+              </p>
+            </header>
+
+            <div class="cards-grid">
+              <article class="feature-card">
+                <div class="card-top">
+                  <span class="card-icon card-icon-sky" aria-hidden="true">01</span>
+                  <span class="card-pill">Flexbox</span>
+                </div>
+                <h3>Responsive Navigation Bar</h3>
+                <p>
+                  Uses <code>display: flex</code> with <code>justify-content: space-between</code>
+                  to align brand identity, links, and CTAs horizontally on desktop and
+                  collapse cleanly into a vertical stack on mobile viewports.
+                </p>
+                <ul class="tag-list" aria-label="CSS properties used">
+                  <li><code>flex-wrap</code></li>
+                  <li><code>align-items</code></li>
+                  <li><code>gap</code></li>
+                </ul>
+                <div class="card-footer">
+                  <a class="card-link" href="#layout-architecture">
+                    Inspect Navbar Pattern
+                    <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="feature-card">
+                <div class="card-top">
+                  <span class="card-icon card-icon-emerald" aria-hidden="true">02</span>
+                  <span class="card-pill">CSS Grid</span>
+                </div>
+                <h3>Explicit 3-Column Tracks</h3>
+                <p>
+                  Enforces a balanced three-column grid using fractional <code>1fr</code>
+                  tracks wrapped in <code>minmax(0, 1fr)</code> so long code tokens or
+                  titles never cause unwanted horizontal track overflow.
+                </p>
+                <ul class="tag-list" aria-label="CSS properties used">
+                  <li><code>repeat(3, ...)</code></li>
+                  <li><code>minmax(0, 1fr)</code></li>
+                  <li><code>gap: 1.5rem</code></li>
+                </ul>
+                <div class="card-footer">
+                  <a class="card-link" href="#layout-architecture">
+                    View Track Rules
+                    <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="feature-card">
+                <div class="card-top">
+                  <span class="card-icon card-icon-violet" aria-hidden="true">03</span>
+                  <span class="card-pill">Transitions</span>
+                </div>
+                <h3>GPU-Friendly Hover Motion</h3>
+                <p>
+                  Pairs subtle <code>translateY</code> lift, accent border highlights,
+                  and directional arrow shifts with a smooth cubic-bezier curve for
+                  tactile interactive feedback across every surface.
+                </p>
+                <ul class="tag-list" aria-label="CSS properties used">
+                  <li><code>transform</code></li>
+                  <li><code>box-shadow</code></li>
+                  <li><code>cubic-bezier</code></li>
+                </ul>
+                <div class="card-footer">
+                  <a class="card-link" href="#transitions">
+                    Explore Hover States
+                    <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="feature-card">
+                <div class="card-top">
+                  <span class="card-icon card-icon-amber" aria-hidden="true">04</span>
+                  <span class="card-pill">Hybrid</span>
+                </div>
+                <h3>Grid Outer, Flex Inner</h3>
+                <p>
+                  CSS Grid establishes uniform row heights across columns while
+                  <code>flex-direction: column</code> and <code>margin-top: auto</code>
+                  inside each card keep every footer link aligned on one baseline.
+                </p>
+                <ul class="tag-list" aria-label="CSS properties used">
+                  <li><code>flex-direction</code></li>
+                  <li><code>flex-grow</code></li>
+                  <li><code>margin-top: auto</code></li>
+                </ul>
+                <div class="card-footer">
+                  <a class="card-link" href="#layout-architecture">
+                    See Composition
+                    <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="feature-card">
+                <div class="card-top">
+                  <span class="card-icon card-icon-rose" aria-hidden="true">05</span>
+                  <span class="card-pill">Responsive</span>
+                </div>
+                <h3>Adaptive Breakpoints</h3>
+                <p>
+                  Media queries transition smoothly from 3 columns at desktop widths
+                  to 2 columns below <code>960px</code> and a single full-width column
+                  below <code>640px</code> for effortless mobile reading.
+                </p>
+                <ul class="tag-list" aria-label="CSS properties used">
+                  <li><code>@media (max-width)</code></li>
+                  <li><code>clamp()</code></li>
+                  <li><code>min()</code></li>
+                </ul>
+                <div class="card-footer">
+                  <a class="card-link" href="#deliverables">
+                    Check Breakpoints
+                    <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="feature-card">
+                <div class="card-top">
+                  <span class="card-icon card-icon-cyan" aria-hidden="true">06</span>
+                  <span class="card-pill">Accessibility</span>
+                </div>
+                <h3>Reduced Motion &amp; Focus</h3>
+                <p>
+                  Interactive transitions honor <code>prefers-reduced-motion: reduce</code>
+                  while clear <code>:focus-visible</code> outlines and semantic
+                  landmarks keep keyboard and screen-reader navigation reliable.
+                </p>
+                <ul class="tag-list" aria-label="CSS properties used">
+                  <li><code>:focus-visible</code></li>
+                  <li><code>reduced-motion</code></li>
+                  <li><code>aria-expanded</code></li>
+                </ul>
+                <div class="card-footer">
+                  <a class="card-link" href="#deliverables">
+                    Review Checklist
+                    <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="layout-architecture"
+          class="section-block section-alt"
+          aria-labelledby="architecture-heading"
+        >
+          <div class="container workspace-grid">
+            <div class="architecture-panel">
+              <header class="section-header compact">
+                <p class="section-kicker">Task 04</p>
+                <h2 id="architecture-heading">
+                  Combining Flexbox &amp; CSS Grid in One Layout
+                </h2>
+                <p class="section-subtitle">
+                  Each layout engine handles what it does best: CSS Grid defines
+                  macro two-dimensional regions, while Flexbox orchestrates
+                  component-level flow and alignment.
+                </p>
+              </header>
+
+              <div class="comparison-stack">
+                <article class="pattern-row">
+                  <div class="pattern-badge">CSS Grid</div>
+                  <div class="pattern-body">
+                    <h3>2D Page Regions &amp; Card Matrix</h3>
+                    <p>
+                      Controls the hero split, this main + sidebar workspace grid
+                      (<code>minmax(0, 1fr) 320px</code>), and the 3-column card grid
+                      where rows and columns must align simultaneously.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="pattern-row">
+                  <div class="pattern-badge badge-flex">Flexbox</div>
+                  <div class="pattern-body">
+                    <h3>1D Navigation, Toolbars &amp; Card Internals</h3>
+                    <p>
+                      Powers the responsive navbar, hero CTA row, wrapping tag pills,
+                      card footer pinning, and footer bar distribution along a single
+                      primary axis.
+                    </p>
+                  </div>
+                </article>
+              </div>
+
+              <div id="transitions" class="transition-showcase">
+                <h3>Interactive Transition Targets</h3>
+                <p>
+                  Hover or focus any tile below to preview coordinated transitions on
+                  <code>transform</code>, <code>border-color</code>,
+                  <code>background-color</code>, and <code>box-shadow</code>.
+                </p>
+                <div class="motion-tiles">
+                  <button type="button" class="motion-tile tile-lift">
+                    <span class="tile-title">Elevation Lift</span>
+                    <span class="tile-desc">translateY(-4px) + shadow</span>
+                  </button>
+                  <button type="button" class="motion-tile tile-glow">
+                    <span class="tile-title">Border Glow</span>
+                    <span class="tile-desc">accent border + soft halo</span>
+                  </button>
+                  <button type="button" class="motion-tile tile-slide">
+                    <span class="tile-title">Sweep Highlight</span>
+                    <span class="tile-desc">smooth fill transition</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <aside
+              id="deliverables"
+              class="sidebar-stack"
+              aria-label="Week 1 Day 2 deliverables and git workflow"
+            >
+              <section class="aside-panel" aria-labelledby="tasks-heading">
+                <h2 id="tasks-heading">Day 2 Checklist</h2>
+                <ul class="checklist">
+                  <li>Responsive Flexbox navigation bar</li>
+                  <li>3-column CSS Grid card layout</li>
+                  <li>Hover effects &amp; smooth CSS transitions</li>
+                  <li>Combined Flexbox &amp; Grid page layout</li>
+                </ul>
+              </section>
+
+              <section class="aside-panel" aria-labelledby="git-heading">
+                <h2 id="git-heading">Git Deliverable</h2>
+                <p class="aside-copy">
+                  Committed on branch <code>feature/week-1-day-2</code> and raised
+                  as a Pull Request into <code>main</code>.
+                </p>
+                <div class="breakpoint-table" role="table" aria-label="Responsive breakpoints">
+                  <div class="bp-row" role="row">
+                    <span role="cell">Desktop (&gt; 960px)</span>
+                    <strong role="cell">3 Columns</strong>
+                  </div>
+                  <div class="bp-row" role="row">
+                    <span role="cell">Tablet (&le; 960px)</span>
+                    <strong role="cell">2 Columns</strong>
+                  </div>
+                  <div class="bp-row" role="row">
+                    <span role="cell">Mobile (&le; 640px)</span>
+                    <strong role="cell">1 Column</strong>
+                  </div>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          &copy; 2026 Arun Kumar &middot; Cynaris Solutions Full Stack Internship
+        </p>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-links">
+            <li><a href="#overview">Top</a></li>
+            <li><a href="#card-grid">3-Col Grid</a></li>
+            <li><a href="#layout-architecture">Architecture</a></li>
+            <li><a href="mailto:arunkmr17203@gmail.com">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var toggle = document.querySelector(".nav-toggle");
+        var nav = document.getElementById("primary-nav");
+        if (!toggle || !nav) return;
+
+        document.documentElement.classList.add("js-nav");
+
+        toggle.addEventListener("click", function () {
+          var expanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!expanded));
+          nav.classList.toggle("is-open", !expanded);
+        });
+
+        nav.addEventListener("click", function (event) {
+          if (event.target.matches("a") && nav.classList.contains("is-open")) {
+            toggle.setAttribute("aria-expanded", "false");
+            nav.classList.remove("is-open");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
