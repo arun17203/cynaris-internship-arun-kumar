@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      Modern JavaScript ES6+ | Week 1 Day 3 — Cynaris Internship
+    </title>
+    <meta
+      name="description"
+      content="Week 1 Day 3 deliverable by Arun Kumar demonstrating ES6+ refactoring, filter/map/reduce dataset transformations, object and array destructuring, closures, and interactive DOM event listeners."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">ES6+</span>
+          <div>
+            <p class="brand-eyebrow">Cynaris Solutions &middot; Week 1</p>
+            <p class="brand-title">Day 3 &middot; Modern JavaScript</p>
+          </div>
+        </div>
+        <nav class="top-nav" aria-label="Primary navigation">
+          <a href="#explorer">Dataset Explorer</a>
+          <a href="#refactor-diff">ES5 &rarr; ES6+</a>
+          <a href="#event-loop">Closures &amp; Event Loop</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container main-content" tabindex="-1">
+      <section class="hero-card" aria-labelledby="hero-heading">
+        <span class="eyebrow-pill">Week 1 &middot; Day 3 Deliverable</span>
+        <h1 id="hero-heading">
+          Modern JavaScript ES6+: Refactoring, Array Methods &amp; Interactive DOM
+        </h1>
+        <p class="hero-copy">
+          Explore live <code>filter()</code>, <code>map()</code>, and
+          <code>reduce()</code> transformations, nested object/array destructuring,
+          delegated event listeners, and an interactive closure + event loop trace.
+        </p>
+      </section>
+
+      <section id="explorer" class="panel" aria-labelledby="explorer-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="explorer-heading">Interactive ES6+ Module Explorer</h2>
+            <p class="panel-sub">
+              Filter, search, sort, toggle completion, or add a new module using
+              pure ES6+ functions in <code>script.js</code>.
+            </p>
+          </div>
+        </div>
+
+        <div id="stats-grid" class="stats-grid" aria-live="polite"></div>
+
+        <div class="controls-bar">
+          <div
+            id="track-filters"
+            class="filter-group"
+            role="group"
+            aria-label="Filter by track"
+          >
+            <button type="button" class="filter-btn is-active" data-track="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-track="Frontend" aria-pressed="false">Frontend</button>
+            <button type="button" class="filter-btn" data-track="JavaScript" aria-pressed="false">JavaScript</button>
+            <button type="button" class="filter-btn" data-track="Backend" aria-pressed="false">Backend</button>
+            <button type="button" class="filter-btn" data-track="Tooling" aria-pressed="false">Tooling</button>
+          </div>
+
+          <div class="select-group">
+            <label class="field-label" for="module-search">
+              <span class="sr-only">Search modules</span>
+              <input
+                id="module-search"
+                type="search"
+                placeholder="Search title, tag, mentor..."
+              >
+            </label>
+
+            <select id="status-filter" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="completed">Completed</option>
+              <option value="pending">In Progress</option>
+            </select>
+
+            <select id="sort-order" aria-label="Sort modules">
+              <option value="default">Default Order</option>
+              <option value="hours-desc">Hours: High to Low</option>
+              <option value="hours-asc">Hours: Low to High</option>
+              <option value="title">Title: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="module-grid" class="module-grid"></div>
+
+        <div class="sub-grid">
+          <section class="sub-panel" aria-labelledby="destructuring-heading">
+            <h3 id="destructuring-heading">Array Destructuring Spotlight</h3>
+            <p class="sub-copy">
+              Extracted via <code>const [topModule, secondModule, ...remaining] = sorted</code>:
+            </p>
+            <div id="destructuring-spotlight" class="spotlight-list"></div>
+          </section>
+
+          <section class="sub-panel" aria-labelledby="add-module-heading">
+            <h3 id="add-module-heading">Add Module (Submit Event + Spread)</h3>
+            <form id="add-module-form" class="add-form">
+              <div class="form-row">
+                <input
+                  name="title"
+                  type="text"
+                  placeholder="Module title (e.g. Async Generators)"
+                  required
+                >
+                <input
+                  name="hours"
+                  type="number"
+                  min="1"
+                  max="40"
+                  value="4"
+                  aria-label="Estimated hours"
+                  required
+                >
+              </div>
+              <div class="form-row">
+                <select name="track" aria-label="Track">
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="Frontend">Frontend</option>
+                  <option value="Backend">Backend</option>
+                  <option value="Tooling">Tooling</option>
+                </select>
+                <select name="level" aria-label="Difficulty level">
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate" selected>Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <input
+                  name="tags"
+                  type="text"
+                  placeholder="Comma-separated tags (e.g. ES6+, Async)"
+                >
+                <button type="submit" class="primary-btn">Add Module</button>
+              </div>
+              <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="refactor-diff" class="panel" aria-labelledby="refactor-heading">
+        <h2 id="refactor-heading">ES5 &rarr; ES6+ Refactoring Highlights</h2>
+        <div class="code-compare">
+          <article class="code-box">
+            <h3>Before (Legacy ES5)</h3>
+            <pre><code>var TAX_RATE = 0.18;
+function formatCourseSummary(course) {
+  var name = course.name || "Untitled";
+  var price = course.price || 0;
+  var total = price + price * TAX_RATE;
+  return name + " - $" + total.toFixed(2);
+}</code></pre>
+          </article>
+          <article class="code-box">
+            <h3>After (Refactored ES6+)</h3>
+            <pre><code>const DEFAULT_TAX_RATE = 0.18;
+const formatModuleSummary = (
+  { title = "Untitled Module", hours = 0, track = "General" },
+  taxRate = DEFAULT_TAX_RATE
+) =&gt; {
+  const weightedEffort = (hours * (1 + taxRate)).toFixed(1);
+  return `${title} [${track}] — ${hours}h base (${weightedEffort}h weighted)`;
+};</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section id="event-loop" class="panel" aria-labelledby="loop-heading">
+        <div class="loop-header">
+          <div>
+            <h2 id="loop-heading">Closures &amp; Event Loop Interactive Demo</h2>
+            <p class="panel-sub">
+              Demonstrates a stateful closure counter alongside Call Stack &rarr;
+              Microtask Queue (<code>Promise.then</code>) &rarr; Macrotask Queue (<code>setTimeout</code>).
+            </p>
+          </div>
+          <button id="run-event-loop-btn" type="button" class="primary-btn">
+            Run Event Loop Trace
+          </button>
+        </div>
+        <pre id="event-loop-log" class="trace-output" aria-live="polite">Click "Run Event Loop Trace" to inspect execution order...</pre>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; 2026 Arun Kumar &middot; Cynaris Solutions Full Stack Internship</p>
+        <p>Branch: <code>feature/week-1-day-3</code></p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
