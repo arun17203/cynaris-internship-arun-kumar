@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      Mobile-First Responsive Design | Week 1 Day 4 — Cynaris Internship
+    </title>
+    <meta
+      name="description"
+      content="Week 1 Day 4 Full Stack deliverable by Arun Kumar demonstrating mobile-first responsive design across 320px, 768px, and 1200px breakpoints using relative CSS units (rem, em, %)."
+    >
+    <meta name="author" content="Arun Kumar">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="#overview">
+          <span class="brand-mark" aria-hidden="true">RWD</span>
+          <span class="brand-copy">
+            <span class="brand-eyebrow">Cynaris Solutions &middot; Week 1</span>
+            <span class="brand-title">Day 4 &middot; Mobile-First CSS</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="toggle-line" aria-hidden="true"></span>
+          <span class="toggle-line" aria-hidden="true"></span>
+          <span class="toggle-line" aria-hidden="true"></span>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a class="nav-link is-active" href="#overview" aria-current="page">Overview</a></li>
+            <li><a class="nav-link" href="#breakpoints">Breakpoints</a></li>
+            <li><a class="nav-link" href="#patterns">Mobile-First Grid</a></li>
+            <li><a class="nav-link" href="#relative-units">Relative Units</a></li>
+          </ul>
+          <a class="btn btn-primary nav-cta" href="#devtools-checklist">DevTools Audit</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-shell" tabindex="-1">
+      <section id="overview" class="hero-section" aria-labelledby="hero-title">
+        <div class="container hero-layout">
+          <div class="hero-content">
+            <div class="live-breakpoint-pill" role="status" aria-live="polite">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>Active Breakpoint:</span>
+              <strong class="bp-label-base">Compact (&lt; 320px)</strong>
+              <strong class="bp-label-mobile">Mobile (320px / 20em+)</strong>
+              <strong class="bp-label-tablet">Tablet (768px / 48em+)</strong>
+              <strong class="bp-label-desktop">Desktop (1200px / 75em+)</strong>
+            </div>
+
+            <h1 id="hero-title">
+              Mobile-First Responsive Layouts with Relative Units
+            </h1>
+            <p class="hero-lead">
+              Built from a <code>320px</code> (<code>20em</code>) single-column
+              foundation and progressively enhanced for tablet (<code>768px</code> /
+              <code>48em</code>) and desktop (<code>1200px</code> / <code>75em</code>)
+              using <code>rem</code>, <code>em</code>, and <code>%</code> throughout.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#patterns">Explore Responsive Grid</a>
+              <a class="btn btn-secondary" href="#relative-units">Inspect Unit Scale</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Viewport summary">
+            <h2 class="card-kicker">Progressive Enhancement Matrix</h2>
+            <dl class="viewport-stats">
+              <div class="stat-tile">
+                <dt>Base Mobile</dt>
+                <dd>20em (320px)</dd>
+              </div>
+              <div class="stat-tile">
+                <dt>Tablet</dt>
+                <dd>48em (768px)</dd>
+              </div>
+              <div class="stat-tile">
+                <dt>Desktop</dt>
+                <dd>75em (1200px)</dd>
+              </div>
+              <div class="stat-tile">
+                <dt>CSS Units</dt>
+                <dd>rem / em / %</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section id="breakpoints" class="band" aria-labelledby="breakpoints-heading">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-eyebrow">Breakpoint Architecture</p>
+            <h2 id="breakpoints-heading">Three Tested Viewport Tiers</h2>
+            <p class="section-desc">
+              Mobile styles load with zero media-query overhead, while
+              <code>min-width</code> queries expand grids, typography, and spacing
+              as viewport width increases.
+            </p>
+          </header>
+
+          <div class="tier-grid">
+            <article class="tier-card tier-mobile">
+              <div class="tier-top">
+                <span class="tier-badge">Mobile</span>
+                <code>min-width: 20em</code>
+              </div>
+              <h3>320px Foundation</h3>
+              <p>
+                Single-column stack, full-width touch buttons, collapsible
+                navigation drawer, and comfortable <code>1rem</code> readable body
+                text with zero horizontal overflow.
+              </p>
+              <ul class="tier-specs">
+                <li>Columns: <code>1fr</code></li>
+                <li>Container: <code>92%</code> width</li>
+                <li>Touch targets: <code>2.75rem</code>+</li>
+              </ul>
+            </article>
+
+            <article class="tier-card tier-tablet">
+              <div class="tier-top">
+                <span class="tier-badge">Tablet</span>
+                <code>min-width: 48em</code>
+              </div>
+              <h3>768px Expansion</h3>
+              <p>
+                Transitions to horizontal navigation links, 2-column card rows,
+                inline CTA buttons, and wider container breathing room using
+                proportional <code>rem</code> spacing.
+              </p>
+              <ul class="tier-specs">
+                <li>Columns: <code>repeat(2, 1fr)</code></li>
+                <li>Navbar: horizontal Flexbox</li>
+                <li>Padding: <code>2.5rem</code> sections</li>
+              </ul>
+            </article>
+
+            <article class="tier-card tier-desktop">
+              <div class="tier-top">
+                <span class="tier-badge">Desktop</span>
+                <code>min-width: 75em</code>
+              </div>
+              <h3>1200px Widescreen</h3>
+              <p>
+                Unlocks the 2-column hero split, 3-column card grid, 4-column
+                metrics bar, and main + sidebar workspace constrained cleanly to
+                <code>75rem</code>.
+              </p>
+              <ul class="tier-specs">
+                <li>Columns: <code>repeat(3, 1fr)</code></li>
+                <li>Workspace: main + <code>21rem</code> aside</li>
+                <li>Max width: <code>75rem</code></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="patterns" class="band band-alt" aria-labelledby="patterns-heading">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-eyebrow">Desktop-to-Mobile Conversion</p>
+            <h2 id="patterns-heading">Adaptive UI Components</h2>
+            <p class="section-desc">
+              Every component adapts its layout axis, gap scale, and density
+              proportionally without fixed pixel widths.
+            </p>
+          </header>
+
+          <div class="feature-grid">
+            <article class="feature-item">
+              <h3>Fluid Container Width</h3>
+              <p>
+                Uses <code>width: min(75rem, 92%)</code> with
+                <code>margin-inline: auto</code> so content breathes on narrow
+                <code>320px</code> screens and stays readable on large monitors.
+              </p>
+            </article>
+            <article class="feature-item">
+              <h3>Fluid Typography</h3>
+              <p>
+                Headings scale smoothly via <code>clamp(1.65rem, 3.2vw, 2.75rem)</code>
+                while body copy stays anchored at <code>1rem</code> for browser
+                zoom accessibility.
+              </p>
+            </article>
+            <article class="feature-item">
+              <h3>Relative Spacing Scale</h3>
+              <p>
+                Margins, padding, borders, and border-radii rely on
+                <code>rem</code> and <code>em</code> so components scale
+                proportionally with user font preferences.
+              </p>
+            </article>
+            <article class="feature-item">
+              <h3>Overflow Prevention</h3>
+              <p>
+                Grid tracks use <code>minmax(0, 1fr)</code> and
+                <code>overflow-wrap: anywhere</code> on inline code tokens to
+                eliminate horizontal scrollbars at <code>320px</code>.
+              </p>
+            </article>
+            <article class="feature-item">
+              <h3>Thumb-Friendly Controls</h3>
+              <p>
+                Mobile buttons span <code>100%</code> width with
+                <code>0.75em</code> vertical padding and <code>0.75rem</code>
+                gaps, switching to inline sizing at <code>48em</code>.
+              </p>
+            </article>
+            <article class="feature-item">
+              <h3>Workspace Sidebar</h3>
+              <p>
+                Complementary DevTools audit notes stack below the main guide on
+                mobile/tablet and dock beside it at <code>75em</code>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="relative-units" class="band" aria-labelledby="units-heading">
+        <div class="container workspace-layout">
+          <div class="units-panel">
+            <p class="section-eyebrow">Relative Unit System</p>
+            <h2 id="units-heading">Zero Fixed Pixel Declarations</h2>
+            <p class="section-desc">
+              All layout dimensions, typography, borders, and breakpoints use
+              relative units so zooming and custom root font sizes work reliably.
+            </p>
+
+            <div class="unit-cards">
+              <article class="unit-row">
+                <span class="unit-token">rem</span>
+                <div>
+                  <h3>Root-Relative Consistency</h3>
+                  <p>
+                    Governs global spacing, grid gaps, border widths
+                    (<code>0.0625rem</code>), radii (<code>0.75rem</code>), and
+                    container max-width (<code>75rem</code>).
+                  </p>
+                </div>
+              </article>
+              <article class="unit-row">
+                <span class="unit-token">em</span>
+                <div>
+                  <h3>Component &amp; Media Query Scale</h3>
+                  <p>
+                    Controls button padding (<code>0.68em 1.15em</code>), pill
+                    sizing, and responsive breakpoints (<code>20em</code>,
+                    <code>48em</code>, <code>75em</code>).
+                  </p>
+                </div>
+              </article>
+              <article class="unit-row">
+                <span class="unit-token">%</span>
+                <div>
+                  <h3>Fluid Percentage Containers</h3>
+                  <p>
+                    Keeps containers (<code>92%</code>), mobile CTAs
+                    (<code>100%</code>), and media wrappers fluid between
+                    breakpoints.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside
+            id="devtools-checklist"
+            class="checklist-panel"
+            aria-labelledby="checklist-heading"
+          >
+            <h2 id="checklist-heading">Chrome DevTools Verification</h2>
+            <ul class="audit-list">
+              <li><strong>320px (Mobile):</strong> Single-column stack, hamburger nav, zero horizontal overflow.</li>
+              <li><strong>768px (Tablet):</strong> Inline navbar, 2-column grid, balanced spacing.</li>
+              <li><strong>1200px (Desktop):</strong> Hero split, 3-column grid, docked sidebar.</li>
+              <li><strong>Relative Units:</strong> 100% <code>rem</code>, <code>em</code>, <code>%</code>, and <code>vw</code>.</li>
+            </ul>
+            <div class="branch-note">
+              <span>Branch:</span> <code>feature/week-1-day-4</code>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-layout">
+        <p>&copy; 2026 Arun Kumar &middot; Cynaris Solutions Full Stack Internship</p>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-links">
+            <li><a href="#overview">Top</a></li>
+            <li><a href="#breakpoints">Breakpoints</a></li>
+            <li><a href="#patterns">Grid</a></li>
+            <li><a href="#relative-units">Units</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var toggle = document.querySelector(".nav-toggle");
+        var nav = document.getElementById("primary-nav");
+        if (!toggle || !nav) return;
+
+        document.documentElement.classList.add("js-ready");
+
+        toggle.addEventListener("click", function () {
+          var isOpen = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!isOpen));
+          nav.classList.toggle("is-open", !isOpen);
+        });
+
+        nav.addEventListener("click", function (event) {
+          if (event.target.matches("a") && nav.classList.contains("is-open")) {
+            toggle.setAttribute("aria-expanded", "false");
+            nav.classList.remove("is-open");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
